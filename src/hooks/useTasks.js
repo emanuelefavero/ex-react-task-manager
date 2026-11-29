@@ -42,7 +42,7 @@ export const useTasks = () => {
         dispatch({ type: ACTIONS.LOADING });
         const data = await fetchTasks();
 
-        if (ignore) return;
+        if (ignore) return; // Skip updating state if component is unmounted
 
         console.log('Tasks: ', data);
         dispatch({ type: ACTIONS.LOAD_TASKS, tasks: data });
