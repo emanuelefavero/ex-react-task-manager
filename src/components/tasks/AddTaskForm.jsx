@@ -13,6 +13,9 @@ import { DEFAULT_STATUS, STATUS_OPTIONS } from '@/data/tasks';
 import { taskTitleSchema, validate } from '@/lib/validation';
 import './AddTaskForm.css';
 
+/**
+ * Form component for adding a new task
+ */
 export const AddTaskForm = ({ heading }) => {
   const { addTask } = useGlobalContext();
   const [title, setTitle] = useState('');
@@ -21,9 +24,11 @@ export const AddTaskForm = ({ heading }) => {
   const descriptionRef = useRef(null);
   const statusRef = useRef(null);
 
+  // Validate the title field and get error message if any
   const titleResult = validate(taskTitleSchema, title);
   const titleValidationError = titleResult.success ? '' : titleResult.error;
 
+  // Handle form submission for adding a new task
   const handleSubmit = async e => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -34,12 +39,14 @@ export const AddTaskForm = ({ heading }) => {
     }
 
     const task = {
-      title: titleResult.data,
+      title: titleResult.data, // Use the validated and trimmed title
       description: descriptionRef.current.value,
       status: statusRef.current.value,
     };
 
+    // Store form ref before await, as currentTarget becomes null in async calls
     const form = e.currentTarget;
+
     setIsSubmitting(true);
 
     try {
@@ -87,6 +94,8 @@ export const AddTaskForm = ({ heading }) => {
             aria-invalid={showErrors && !!titleValidationError}
             aria-describedby='title-error'
           />
+
+          {/* Title Error Message */}
           <FieldMessage id='title-error' variant={FieldMessage.variant.danger}>
             {showErrors && titleValidationError}
           </FieldMessage>
@@ -115,6 +124,7 @@ export const AddTaskForm = ({ heading }) => {
           </Select>
         </div>
 
+        {/* Form Actions */}
         <div className='form-actions'>
           <Button type='submit' disabled={isSubmitting || !titleResult.success}>
             <PendingButtonContent pending={isSubmitting}>

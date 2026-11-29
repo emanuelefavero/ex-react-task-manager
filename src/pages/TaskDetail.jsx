@@ -15,11 +15,14 @@ import { PATHS } from '@/router/paths';
 import { STEPS } from '@/store/tasksReducer';
 import './TaskDetail.css';
 
+/**
+ * Page component for displaying and managing the details of a single task
+ */
 export const TaskDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { tasks, removeTask, updateTask } = useGlobalContext();
-  const task = tasks.data?.find(t => t.id === Number(id));
+  const task = tasks.data?.find(t => t.id === Number(id)); // Get single task
   useDocumentTitle(task?.title);
   const [showEditModal, setShowEditModal] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -37,6 +40,7 @@ export const TaskDetail = () => {
     case STEPS.SUCCESS:
       if (!task) return <h1>Task not found</h1>;
 
+      // Handle task update
       const handleSaveTask = async updatedTask => {
         setIsSaving(true);
 
@@ -55,6 +59,7 @@ export const TaskDetail = () => {
         setShowEditModal(false);
       };
 
+      // Handle task deletion
       const handleRemoveTask = async () => {
         setIsDeleting(true);
 
@@ -78,18 +83,26 @@ export const TaskDetail = () => {
       return (
         <Card as='article' className='task-detail'>
           <Card.Header>
+            {/* Title */}
             <h1>{task.title}</h1>
+
+            {/* Status */}
             <TaskStatusBadge status={task.status} />
           </Card.Header>
 
           <Card.Content>
+            {/* Description */}
             {task.description && <p>{task.description}</p>}
+
+            {/* Created At */}
             <p className='task-date'>
               <span>Created at</span>
               <time dateTime={task.createdAt}>
                 {formatDate(task.createdAt)}
               </time>
             </p>
+
+            {/* Task Actions */}
             <div className='task-actions'>
               {/* Edit Task Button and EditTaskModal */}
               <Button

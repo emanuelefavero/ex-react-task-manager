@@ -5,7 +5,12 @@ import {
   updateTask as apiUpdateTask,
   fetchTasks,
 } from '@/lib/api';
-import { ACTIONS, STEPS, INITIAL_TASKS, tasksReducer } from '@/store/tasksReducer';
+import {
+  ACTIONS,
+  INITIAL_TASKS,
+  STEPS,
+  tasksReducer,
+} from '@/store/tasksReducer';
 
 const checkTasksLoaded = tasks => {
   if (tasks.step !== STEPS.SUCCESS)
@@ -17,12 +22,15 @@ const checkTaskAlreadyExists = (tasks, title, excludedId) => {
 
   const exists = tasks.data.some(
     task =>
-      task.id !== excludedId && // Exclude the task that we are modifying
+      task.id !== excludedId && // Do not check the task we are modifying
       task.title.trim().toLowerCase() === normalizedTitle,
   );
   if (exists) throw new Error(`Task with title "${title}" already exists`);
 };
 
+/**
+ * Synchronizes the local task state with the backend API and provides actions to manipulate tasks
+ */
 export const useTasks = () => {
   const [tasks, dispatch] = useReducer(tasksReducer, INITIAL_TASKS);
 
@@ -64,6 +72,7 @@ export const useTasks = () => {
     if (!response.success)
       throw new Error(response.message ?? 'Error while adding task');
 
+    // API returns the newly added task (with ID) in response.task, so we can directly add it to the state
     dispatch({ type: ACTIONS.ADD_TASK, task: response.task });
   };
 
@@ -95,6 +104,7 @@ export const useTasks = () => {
   const removeMultipleTasks = async taskIds => {
     checkTasksLoaded(tasks);
 
+    // .allSettled ensures we get all results, even if some deletions fail. It's needed to accurately track which deletions succeeded and which failed
     const results = await Promise.allSettled(
       taskIds.map(id => apiDeleteTask(id)),
     );
@@ -102,6 +112,7 @@ export const useTasks = () => {
     const deletedIds = [];
     const failedIds = [];
 
+    // Get the IDs of successfully deleted and failed tasks from the results
     results.forEach((result, index) => {
       const id = taskIds[index];
 
@@ -109,6 +120,7 @@ export const useTasks = () => {
       else failedIds.push(id);
     });
 
+    // Remove successfully deleted tasks from the state
     if (deletedIds.length > 0) {
       dispatch({ type: ACTIONS.REMOVE_MULTIPLE_TASKS, deletedIds });
     }

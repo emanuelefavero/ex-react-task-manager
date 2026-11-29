@@ -6,10 +6,14 @@ import { getTaskDetailPath } from '@/router/paths';
 import { TaskStatusBadge } from './TaskStatusBadge';
 import './TaskRow.css';
 
+/**
+ * Memoized task row
+ */
 export const TaskRow = memo(
   ({ id, title, status, createdAt, checked, onToggle }) =>
     title && (
       <tr className='task-row'>
+        {/* title */}
         <td>
           <div className='task-row-title'>
             <Checkbox
@@ -22,9 +26,13 @@ export const TaskRow = memo(
             </Link>
           </div>
         </td>
+
+        {/* status */}
         <td>
           <TaskStatusBadge status={status} />
         </td>
+
+        {/* createdAt */}
         <td>{formatDate(createdAt)}</td>
       </tr>
     ),

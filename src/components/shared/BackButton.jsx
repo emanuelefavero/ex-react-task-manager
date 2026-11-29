@@ -13,6 +13,9 @@ const buttonVariant = Object.freeze({
   ghost: 'ghost',
 });
 
+/**
+ * Renders a back button that navigates to the previous page, hidden on homepage
+ */
 export const BackButton = ({
   label,
   variant = buttonVariant.ghost,

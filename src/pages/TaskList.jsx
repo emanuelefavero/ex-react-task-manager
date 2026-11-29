@@ -14,11 +14,14 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { STEPS } from '@/store/tasksReducer';
 import './TaskList.css';
 
-const PAGE_TITLE = `Task List`;
+const PAGE_TITLE = 'Task List';
 
 const DEFAULT_SORT_BY = 'createdAt';
 const DEFAULT_SORT_ORDER = 1;
 
+/**
+ * Page component for displaying and managing the task list
+ */
 export const TaskList = () => {
   useDocumentTitle();
   const { tasks, removeMultipleTasks } = useGlobalContext();
@@ -26,12 +29,13 @@ export const TaskList = () => {
   const [sortOrder, setSortOrder] = useState(DEFAULT_SORT_ORDER);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTaskIds, setSelectedTaskIds] = useState([]);
-  const hasSelectedTasks = selectedTaskIds.length > 0;
   const [isDeleting, setIsDeleting] = useState(false);
   const timeoutRef = useRef(null);
+  const hasSelectedTasks = selectedTaskIds.length > 0;
 
-  // Debounced search handler using a timeout ref to delay updating the search query
+  // Debounced search handler using a timeout ref to delay updating the search
   const debouncedSearch = useCallback(value => {
+    // Ensure any previous search is cancelled before setting a new one
     clearTimeout(timeoutRef.current);
 
     timeoutRef.current = setTimeout(() => {
@@ -58,6 +62,7 @@ export const TaskList = () => {
           return a.title.localeCompare(b.title) * sortOrder;
 
         case 'status':
+          // STATUS_OPTION array decides order
           const statusDiff =
             STATUS_OPTIONS.indexOf(a.status) - STATUS_OPTIONS.indexOf(b.status);
           return statusDiff * sortOrder;
@@ -81,6 +86,7 @@ export const TaskList = () => {
     setSortOrder(DEFAULT_SORT_ORDER);
   };
 
+  // Toggle selection of a task by its ID
   const toggleSelection = useCallback(
     taskId =>
       setSelectedTaskIds(
@@ -97,9 +103,11 @@ export const TaskList = () => {
 
     try {
       await removeMultipleTasks(selectedTaskIds);
+
       toast.success('Selected tasks deleted');
       setSelectedTaskIds([]);
     } catch (error) {
+      // `removeMultipleTasks` attaches failedIds array to error object
       const failedIds = error.failedIds ?? [];
 
       // Keep only the tasks that failed to delete in the selection
@@ -154,6 +162,7 @@ export const TaskList = () => {
 
       {tasks.step === STEPS.SUCCESS && (
         <div className='task-action-bar'>
+          {/* Search input for filtering tasks */}
           <Label htmlFor='search' srOnly>
             Search tasks
           </Label>
@@ -163,6 +172,7 @@ export const TaskList = () => {
             onChange={e => debouncedSearch(e.target.value)}
           />
 
+          {/* Delete selected tasks button */}
           <Button
             variant={Button.variant.danger}
             onClick={handleRemoveSelected}

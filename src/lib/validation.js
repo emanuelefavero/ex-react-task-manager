@@ -3,6 +3,7 @@ import { STATUS_OPTIONS } from '@/data/tasks';
 
 const SYMBOLS = '!@#$%^&*()_=+[]{}|;:",<>?/`~\\';
 
+// Task title
 export const taskTitleSchema = z
   .string()
   .trim()
@@ -12,6 +13,7 @@ export const taskTitleSchema = z
     'Title cannot contain special characters',
   );
 
+// Task
 export const taskSchema = z.object({
   id: z.int().positive(),
   title: taskTitleSchema,
@@ -20,8 +22,10 @@ export const taskSchema = z.object({
   createdAt: z.iso.datetime(),
 });
 
+// Array of tasks
 export const tasksSchema = z.array(taskSchema);
 
+// Utility function to validate data against a schema
 export const validate = (schema, data) => {
   const result = schema.safeParse(data);
 

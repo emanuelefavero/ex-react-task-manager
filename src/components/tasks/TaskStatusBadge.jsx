@@ -6,6 +6,9 @@ const statusBadgeVariant = {
   Done: Badge.variant.success,
 };
 
+/**
+ * Renders a badge indicating the status of a task with its relative variant
+ */
 export const TaskStatusBadge = ({ status }) =>
   status && (
     <Badge variant={statusBadgeVariant[status] ?? Badge.variant.default}>

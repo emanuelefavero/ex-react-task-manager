@@ -20,8 +20,10 @@ export const TaskTable = ({
   tasks?.length > 0 && (
     <table className='task-table'>
       <thead>
+        {/* Column headers */}
         <tr>
           {SORTABLE_COLUMNS.map(({ key, label }) => {
+            // Determine if this column is currently sorted and its sort direction
             const isActive = sortBy === key;
             const direction = sortOrder === 1 ? 'ascending' : 'descending';
             const SortIcon =
@@ -50,6 +52,8 @@ export const TaskTable = ({
           })}
         </tr>
       </thead>
+
+      {/* Task rows */}
       <tbody>
         {tasks.map(task => (
           <TaskRow

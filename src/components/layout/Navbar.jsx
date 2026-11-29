@@ -7,6 +7,7 @@ import { BackButton } from '../shared/BackButton';
 export const Navbar = ({ logo, navLinks = [] }) => {
   return (
     <nav className='navbar container'>
+      {/* Logo */}
       <div className='navbar-brand'>
         <Link to={PATHS.HOME} className='logo'>
           {logo}
@@ -14,6 +15,7 @@ export const Navbar = ({ logo, navLinks = [] }) => {
         <BackButton className='back-button' />
       </div>
 
+      {/* Nav Links */}
       {navLinks.length > 0 && (
         <ul className='nav-links'>
           {navLinks.map(({ to, label }) => (

@@ -17,6 +17,44 @@ export const ACTIONS = Object.freeze({
   REMOVE_MULTIPLE_TASKS: 'REMOVE_MULTIPLE_TASKS',
 });
 
+/**
+ * @typedef {Object} Task
+ * @property {number} id
+ * @property {string} title
+ * @property {string} description
+ * @property {'To do' | 'Doing' | 'Done'} status
+ * @property {string} createdAt
+ */
+
+/**
+ * @typedef {
+ *   | { step: 'idle' }
+ *   | { step: 'loading' }
+ *   | { step: 'error', error: string }
+ *   | { step: 'success', data: Task[] }
+ * } TasksState
+ */
+
+/**
+ * @typedef {
+ * | { type: 'LOADING' }
+ * | { type: 'ERROR', error: string }
+ * | { type: 'LOAD_TASKS', tasks: Task[] }
+ * | { type: 'ADD_TASK', task: Task }
+ * | { type: 'REMOVE_TASK', id: number }
+ * | { type: 'UPDATE_TASK', task: Task }
+ * | { type: 'REMOVE_MULTIPLE_TASKS', deletedIds: number[] }
+ * } TasksAction
+ */
+
+/**
+ * Reducer function to manage tasks state.
+ * NOTE: The data is available when step is 'success'
+ *
+ * @param {TasksState} state
+ * @param {TasksAction} action
+ * @returns {TasksState}
+ */
 export const tasksReducer = (state, action) => {
   switch (action.type) {
     case ACTIONS.LOADING:

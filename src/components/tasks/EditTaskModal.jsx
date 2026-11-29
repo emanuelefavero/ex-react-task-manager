@@ -11,15 +11,19 @@ import { DEFAULT_STATUS, STATUS_OPTIONS } from '@/data/tasks';
 import { taskTitleSchema, validate } from '@/lib/validation';
 import './EditTaskModal.css';
 
+/**
+ * Modal component for editing a task
+ */
 export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
-  const editFormRef = useRef(null);
   const [formData, setFormData] = useState(() => ({
     title: task.title,
     description: task.description ?? '',
     status: task.status ?? DEFAULT_STATUS,
   }));
   const [showErrors, setShowErrors] = useState(false);
+  const editFormRef = useRef(null);
 
+  // Validate the title field and get error message if any
   const titleResult = validate(taskTitleSchema, formData.title);
   const titleValidationError = titleResult.success ? '' : titleResult.error;
 
@@ -40,13 +44,17 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
       return;
     }
 
+    // Call onSave with the updated task data (title comes from validated result to keep it trimmed)
     onSave({ id: task.id, ...formData, title: titleResult.data });
   };
 
+  // Submit the form programmatically when the confirm button is clicked
   const handleConfirm = () => editFormRef.current?.requestSubmit();
 
+  // Render the edit task form
   const editTaskForm = (
     <form className='edit-task-form' ref={editFormRef} onSubmit={handleSubmit}>
+      {/* Title */}
       <div>
         <Label htmlFor='edit-title'>Title</Label>
         <Input
@@ -59,6 +67,8 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
           aria-invalid={showErrors && !!titleValidationError}
           aria-describedby='edit-title-error'
         />
+
+        {/* Title validation error message */}
         <FieldMessage
           id='edit-title-error'
           variant={FieldMessage.variant.danger}
@@ -67,6 +77,7 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
         </FieldMessage>
       </div>
 
+      {/* Description */}
       <div>
         <Label htmlFor='edit-description'>Description</Label>
         <Textarea
@@ -79,6 +90,7 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
         />
       </div>
 
+      {/* Status */}
       <div>
         <Label htmlFor='edit-status'>Status</Label>
         <Select
@@ -100,7 +112,7 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
   return (
     <Modal
       title={`Edit Task "${task.title}"`}
-      content={editTaskForm}
+      content={editTaskForm} // Pass the edit task form as the modal content
       show={show}
       onClose={onClose}
       onConfirm={handleConfirm}

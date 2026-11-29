@@ -1,3 +1,5 @@
+/** @fileoverview Defines application routes, nav links, and path helpers */
+
 import { generatePath } from 'react-router';
 
 export const PATHS = Object.freeze({

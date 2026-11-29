@@ -14,6 +14,7 @@ export const RootLayout = () => {
         <Navbar logo={APP_NAME} navLinks={NAV_LINKS} />
       </header>
 
+      {/* Main Content */}
       <main className='container'>
         <Outlet />
       </main>
