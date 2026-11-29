@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { PendingButtonContent } from '@/components/shared/PendingButtonContent';
 import { Button } from '@/components/ui/Button';
@@ -24,8 +24,8 @@ export const AddTaskForm = ({ heading }) => {
   const descriptionRef = useRef(null);
   const statusRef = useRef(null);
 
-  // Validate the title field and get error message if any
-  const titleResult = validate(taskTitleSchema, title);
+  // Validate the title field and get error message if any (memoized)
+  const titleResult = useMemo(() => validate(taskTitleSchema, title), [title]);
   const titleValidationError = titleResult.success ? '' : titleResult.error;
 
   // Handle form submission for adding a new task
