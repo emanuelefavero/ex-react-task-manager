@@ -11,6 +11,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { useGlobalContext } from '@/context/GlobalContext';
 import { STATUS_OPTIONS } from '@/data/tasks';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useStorage } from '@/hooks/useStorage';
 import { STEPS } from '@/store/tasksReducer';
 import './TaskList.css';
 
@@ -25,8 +26,10 @@ const DEFAULT_SORT_ORDER = 1;
 export const TaskList = () => {
   useDocumentTitle();
   const { tasks, removeMultipleTasks } = useGlobalContext();
-  const [sortBy, setSortBy] = useState(DEFAULT_SORT_BY);
-  const [sortOrder, setSortOrder] = useState(DEFAULT_SORT_ORDER);
+  const [{ sortBy, sortOrder }, setSort] = useStorage('task-manager:sort', {
+    sortBy: DEFAULT_SORT_BY,
+    sortOrder: DEFAULT_SORT_ORDER,
+  }); // Save sort settings to localStorage + state
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTaskIds, setSelectedTaskIds] = useState([]);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -76,14 +79,11 @@ export const TaskList = () => {
   }, [tasks, sortBy, sortOrder, searchQuery]);
 
   const handleSort = column => {
-    if (column === sortBy) {
-      setSortOrder(prev => -prev); // Reverse sort order if same column clicked
-      return;
-    }
-
-    // Set sortBy and reset sort order to default if new column clicked
-    setSortBy(column);
-    setSortOrder(DEFAULT_SORT_ORDER);
+    setSort(prev => ({
+      sortBy: column,
+      // Reverse sort order if the same column is clicked again
+      sortOrder: column === prev.sortBy ? -prev.sortOrder : DEFAULT_SORT_ORDER,
+    }));
   };
 
   // Toggle selection of a task by its ID
