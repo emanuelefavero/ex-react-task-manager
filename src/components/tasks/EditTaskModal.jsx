@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Modal } from '@/components/shared/Modal';
 import { PendingButtonContent } from '@/components/shared/PendingButtonContent';
 import { Button } from '@/components/ui/Button';
@@ -23,8 +23,11 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
   const [showErrors, setShowErrors] = useState(false);
   const editFormRef = useRef(null);
 
-  // Validate the title field and get error message if any
-  const titleResult = validate(taskTitleSchema, formData.title);
+  // Validate the title field and get error message if any (memoized)
+  const titleResult = useMemo(
+    () => validate(taskTitleSchema, formData.title),
+    [formData.title],
+  );
   const titleValidationError = titleResult.success ? '' : titleResult.error;
 
   const handleChange = e => {
