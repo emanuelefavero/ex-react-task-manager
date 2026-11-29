@@ -10,7 +10,7 @@ const fetchJson = async (url, options) => {
     fakeDelay(DELAY_MS),
   ]);
 
-  // Check if the response is not OK and throw an error with the message from the response body if available
+  // The API returns a message in the JSON body on 4xx errors, so we parse the body to return that message if available
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     throw new Error(body?.message ?? `HTTP error: ${response.status}`);
