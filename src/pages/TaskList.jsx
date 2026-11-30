@@ -1,5 +1,5 @@
 import { Trash } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { PendingButtonContent } from '@/components/shared/PendingButtonContent';
 import { TaskTable } from '@/components/tasks/TaskTable';
@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/Label';
 import { Spinner } from '@/components/ui/Spinner';
 import { useGlobalContext } from '@/context/GlobalContext';
 import { STATUS_OPTIONS } from '@/data/tasks';
+import { useDebouncedState } from '@/hooks/useDebouncedState';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useStorage } from '@/hooks/useStorage';
 import { STEPS } from '@/store/tasksReducer';
@@ -30,26 +31,10 @@ export const TaskList = () => {
     sortBy: DEFAULT_SORT_BY,
     sortOrder: DEFAULT_SORT_ORDER,
   }); // Save sort settings to localStorage + state
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, updateSearchQuery] = useDebouncedState('');
   const [selectedTaskIds, setSelectedTaskIds] = useState([]);
   const [isDeleting, setIsDeleting] = useState(false);
-  const timeoutRef = useRef(null);
   const hasSelectedTasks = selectedTaskIds.length > 0;
-
-  // Debounced search handler using a timeout ref to delay updating the search
-  const debouncedSearch = useCallback(value => {
-    // Ensure any previous search is cancelled before setting a new one
-    clearTimeout(timeoutRef.current);
-
-    timeoutRef.current = setTimeout(() => {
-      setSearchQuery(value);
-    }, 300);
-  }, []);
-
-  // Cleanup timeout on component unmount to prevent memory leaks
-  useEffect(() => {
-    return () => clearTimeout(timeoutRef.current);
-  }, []);
 
   // Calculate sorted and filtered tasks based on search query and sort options
   const sortedTasks = useMemo(() => {
@@ -169,7 +154,7 @@ export const TaskList = () => {
           <Input
             placeholder='Search tasks'
             id='search'
-            onChange={e => debouncedSearch(e.target.value)}
+            onChange={e => updateSearchQuery(e.target.value)}
           />
 
           {/* Delete selected tasks button */}
