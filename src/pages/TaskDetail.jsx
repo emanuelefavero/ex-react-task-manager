@@ -41,7 +41,7 @@ export const TaskDetail = () => {
       if (!task) return <h1>Task not found</h1>;
 
       // Handle task update
-      const handleSaveTask = async updatedTask => {
+      const handleUpdateTask = async updatedTask => {
         setIsSaving(true);
 
         try {
@@ -118,7 +118,7 @@ export const TaskDetail = () => {
                   show={showEditModal}
                   onClose={() => setShowEditModal(false)}
                   task={task}
-                  onSave={handleSaveTask}
+                  onSave={handleUpdateTask}
                   isSaving={isSaving}
                 />
               )}
