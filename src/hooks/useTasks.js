@@ -45,13 +45,13 @@ export const useTasks = () => {
         if (ignore) return; // Skip updating state if component is unmounted
 
         console.log('Tasks: ', data);
-        dispatch({ type: ACTIONS.LOAD_TASKS, tasks: data });
+        dispatch({ type: ACTIONS.LOAD_TASKS, payload: data });
       } catch (error) {
         if (ignore) return;
 
         dispatch({
           type: ACTIONS.ERROR,
-          error: error?.message ?? 'Error fetching tasks',
+          payload: error?.message ?? 'Error fetching tasks',
         });
       }
     };
@@ -73,7 +73,7 @@ export const useTasks = () => {
       throw new Error(response.message ?? 'Error while adding task');
 
     // API returns the newly added task (with ID) in response.task, so we can directly add it to the state
-    dispatch({ type: ACTIONS.ADD_TASK, task: response.task });
+    dispatch({ type: ACTIONS.ADD_TASK, payload: response.task });
   };
 
   const removeTask = async id => {
@@ -84,7 +84,7 @@ export const useTasks = () => {
     if (!response.success)
       throw new Error(response.message ?? `Error while deleting task ${id}`);
 
-    dispatch({ type: ACTIONS.REMOVE_TASK, id });
+    dispatch({ type: ACTIONS.REMOVE_TASK, payload: id });
   };
 
   const updateTask = async updatedTask => {
@@ -98,7 +98,7 @@ export const useTasks = () => {
     if (!response.success)
       throw new Error(response.message ?? `Error while updating task ${id}`);
 
-    dispatch({ type: ACTIONS.UPDATE_TASK, task: response.task });
+    dispatch({ type: ACTIONS.UPDATE_TASK, payload: response.task });
   };
 
   const removeMultipleTasks = async taskIds => {
@@ -123,7 +123,7 @@ export const useTasks = () => {
 
     // Remove successfully deleted tasks from the state
     if (deletedIds.length > 0) {
-      dispatch({ type: ACTIONS.REMOVE_MULTIPLE_TASKS, deletedIds });
+      dispatch({ type: ACTIONS.REMOVE_MULTIPLE_TASKS, payload: deletedIds });
     }
 
     // If there are failed deletions, throw an error and pass the failedIds along with it so the caller knows which tasks were not deleted

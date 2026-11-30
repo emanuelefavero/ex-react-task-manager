@@ -45,12 +45,12 @@ export const INITIAL_TASKS = Object.freeze(createState.idle());
 /**
  * @typedef {
  * | { type: 'LOADING' }
- * | { type: 'ERROR', error: string }
- * | { type: 'LOAD_TASKS', tasks: Task[] }
- * | { type: 'ADD_TASK', task: Task }
- * | { type: 'REMOVE_TASK', id: number }
- * | { type: 'UPDATE_TASK', task: Task }
- * | { type: 'REMOVE_MULTIPLE_TASKS', deletedIds: number[] }
+ * | { type: 'ERROR', payload: string }
+ * | { type: 'LOAD_TASKS', payload: Task[] }
+ * | { type: 'ADD_TASK', payload: Task }
+ * | { type: 'REMOVE_TASK', payload: number }
+ * | { type: 'UPDATE_TASK', payload: Task }
+ * | { type: 'REMOVE_MULTIPLE_TASKS', payload: number[] }
  * } TasksAction
  */
 
@@ -68,29 +68,32 @@ export const tasksReducer = (state, action) => {
       return createState.loading();
 
     case ACTIONS.ERROR:
-      return createState.error(action.error);
+      return createState.error(action.payload);
 
     case ACTIONS.LOAD_TASKS:
-      return createState.success(action.tasks);
+      return createState.success(action.payload);
 
     case ACTIONS.ADD_TASK:
-      return createState.success([...state.data, action.task]);
+      return createState.success([...state.data, action.payload]);
 
     case ACTIONS.REMOVE_TASK:
       return createState.success(
-        state.data.filter(task => task.id !== action.id),
+        state.data.filter(task => task.id !== action.payload),
       );
 
-    case ACTIONS.UPDATE_TASK:
+    case ACTIONS.UPDATE_TASK: {
+      const updatedTask = action.payload;
+
       return createState.success(
         state.data.map(task =>
-          task.id === action.task.id ? action.task : task,
+          task.id === updatedTask.id ? updatedTask : task,
         ),
       );
+    }
 
     case ACTIONS.REMOVE_MULTIPLE_TASKS:
       return createState.success(
-        state.data.filter(task => !action.deletedIds.includes(task.id)),
+        state.data.filter(task => !action.payload.includes(task.id)),
       );
 
     default:
