@@ -8,9 +8,13 @@
     padding-inline: clamp(0.5rem, 2vw, 0.75rem);
     text-align: start;
 
-    &:not(:first-child) {
+    &:not(:nth-child(2)) {
       inline-size: 1%;
       white-space: nowrap;
+    }
+
+    &:first-child {
+      padding-inline-end: 0;
     }
   }
 

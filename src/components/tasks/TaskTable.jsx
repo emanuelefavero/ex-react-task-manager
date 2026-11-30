@@ -22,6 +22,9 @@ export const TaskTable = ({
       <thead>
         {/* Column headers */}
         <tr>
+          <th scope='col'>
+            <span className='sr-only'>Selection</span>
+          </th>
           {SORTABLE_COLUMNS.map(({ key, label }) => {
             // Determine if this column is currently sorted and its sort direction
             const isActive = sortBy === key;

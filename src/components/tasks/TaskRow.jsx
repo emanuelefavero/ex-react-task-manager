@@ -13,18 +13,19 @@ export const TaskRow = memo(
   ({ id, title, status, createdAt, checked, onToggle }) =>
     title && (
       <tr className='task-row'>
+        <td>
+          <Checkbox
+            checked={checked}
+            onCheckedChange={() => onToggle(id)}
+            aria-label={`Select task ${title}`}
+          />
+        </td>
+
         {/* title */}
         <td>
-          <div className='task-row-title'>
-            <Checkbox
-              checked={checked}
-              onCheckedChange={() => onToggle(id)}
-              aria-label={`Select task ${title}`}
-            />
-            <Link className='link' to={getTaskDetailPath(id)}>
-              {title}
-            </Link>
-          </div>
+          <Link className='link' to={getTaskDetailPath(id)}>
+            {title}
+          </Link>
         </td>
 
         {/* status */}

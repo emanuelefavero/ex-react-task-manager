@@ -7,15 +7,17 @@
     background-color: var(--background-muted);
   }
 
-  > :first-child {
-    font-weight: 500;
-    overflow-wrap: anywhere;
+  > td {
+    vertical-align: middle;
   }
 
-  .task-row-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  > :first-child .checkbox {
+    display: grid;
+  }
+
+  > :nth-child(2) {
+    font-weight: 500;
+    overflow-wrap: anywhere;
   }
 
   > :last-child {
