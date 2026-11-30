@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+/**
+ * Manages a state value with a debounce delay
+ */
 export const useDebouncedState = (initialValue, delay = 300) => {
   const [value, setValue] = useState(initialValue);
   const timeoutRef = useRef(null);
 
-  // Debounced handler using a timeout to delay updating the state (memoized)
   const updateValue = useCallback(
     nextValue => {
       // Ensure any previous timeout is cancelled before setting a new one

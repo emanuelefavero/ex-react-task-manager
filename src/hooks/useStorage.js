@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 
+/**
+ * Manages a state value that is synchronized with localStorage
+ */
 export const useStorage = (key, initialValue) => {
   const [value, setValue] = useState(() => {
     try {
