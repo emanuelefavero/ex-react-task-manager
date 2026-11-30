@@ -37,31 +37,37 @@ export const TaskList = () => {
   const hasSelectedTasks = selectedTaskIds.length > 0;
 
   // Calculate sorted and filtered tasks based on search query and sort options
-  const sortedTasks = useMemo(() => {
-    if (tasks.step !== STEPS.SUCCESS) return [];
+  const visibleTasks = useMemo(() => {
+    if (!tasks.data) return [];
 
+    // Filter
+    const query = searchQuery.trim().toLowerCase();
     const filteredTasks = tasks.data.filter(task =>
-      task.title.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+      task.title.toLowerCase().includes(query),
     );
 
+    // Sort
     return filteredTasks.toSorted((a, b) => {
+      let diff;
+
       switch (sortBy) {
         case 'title':
-          return a.title.localeCompare(b.title) * sortOrder;
+          diff = a.title.localeCompare(b.title);
+          break;
 
         case 'status':
-          // STATUS_OPTION array decides order
-          const statusDiff =
+          diff =
             STATUS_OPTIONS.indexOf(a.status) - STATUS_OPTIONS.indexOf(b.status);
-          return statusDiff * sortOrder;
+          break;
 
         default:
-          const createdAtDiff =
+          diff =
             new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
-          return createdAtDiff * sortOrder;
       }
+
+      return diff * sortOrder; // sortOrder = -1 will reverse the order
     });
-  }, [tasks, sortBy, sortOrder, searchQuery]);
+  }, [tasks.data, sortBy, sortOrder, searchQuery]);
 
   const handleSort = column => {
     setSort(prev => ({
@@ -121,12 +127,12 @@ export const TaskList = () => {
 
       case STEPS.SUCCESS:
         if (tasks.data.length === 0) return <p>No tasks available</p>;
-        if (sortedTasks.length === 0) return <p>No tasks match your search</p>;
+        if (visibleTasks.length === 0) return <p>No tasks match your search</p>;
 
         return (
           <Card className='task-panel'>
             <TaskTable
-              tasks={sortedTasks}
+              tasks={visibleTasks}
               sortBy={sortBy}
               sortOrder={sortOrder}
               onSort={handleSort}
