@@ -31,7 +31,7 @@ export const TaskList = () => {
     sortBy: DEFAULT_SORT_BY,
     sortOrder: DEFAULT_SORT_ORDER,
   }); // Save sort settings to localStorage + state
-  const [searchQuery, updateSearchQuery] = useDebouncedState(''); // Debounced
+  const [searchQuery, debouncedSetSearchQuery] = useDebouncedState('');
   const [selectedTaskIds, setSelectedTaskIds] = useState([]);
   const [isDeleting, setIsDeleting] = useState(false);
   const hasSelectedTasks = selectedTaskIds.length > 0;
@@ -161,7 +161,7 @@ export const TaskList = () => {
             placeholder='Search tasks'
             id='search'
             // TIP: Removed `value` prop to prevent input lag due to debouncing
-            onChange={e => updateSearchQuery(e.target.value)}
+            onChange={e => debouncedSetSearchQuery(e.target.value)}
           />
 
           {/* Delete selected tasks button */}

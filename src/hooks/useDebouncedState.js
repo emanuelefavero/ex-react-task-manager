@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * Manages a state value with a debounce delay
+ * Manages a state value with a debounce delay (the setter is debounced)
  */
-export const useDebouncedState = (initialValue, delay = 300) => {
-  const [value, setValue] = useState(initialValue);
+export const useDebouncedState = (initialState, delay = 300) => {
+  const [state, setState] = useState(initialState);
   const timeoutRef = useRef(null);
 
-  const updateValue = useCallback(
-    nextValue => {
-      // Ensure any previous timeout is cancelled before setting a new one
+  const debouncedSetState = useCallback(
+    nextState => {
+      // Ensures any scheduled state update is cancelled before a new one
       clearTimeout(timeoutRef.current);
 
       timeoutRef.current = setTimeout(() => {
-        setValue(nextValue);
+        setState(nextState);
       }, delay);
     },
     [delay],
@@ -24,5 +24,5 @@ export const useDebouncedState = (initialValue, delay = 300) => {
     return () => clearTimeout(timeoutRef.current);
   }, []);
 
-  return [value, updateValue];
+  return [state, debouncedSetState];
 };
