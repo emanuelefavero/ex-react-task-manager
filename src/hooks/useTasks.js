@@ -44,7 +44,6 @@ export const useTasks = () => {
 
         if (ignore) return; // Skip updating state if component is unmounted
 
-        console.log('Tasks: ', data);
         dispatch({ type: ACTIONS.LOAD_TASKS, payload: data });
       } catch (error) {
         if (ignore) return;
