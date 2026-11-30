@@ -116,6 +116,7 @@ export const useTasks = () => {
     results.forEach((result, index) => {
       const id = taskIds[index];
 
+      // TIP: We only check for fulfilled as we already throw on response.ok, which catches 4xx and 5xx API errors
       if (result.status === 'fulfilled') deletedIds.push(id);
       else failedIds.push(id);
     });
