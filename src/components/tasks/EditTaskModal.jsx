@@ -15,11 +15,11 @@ import './EditTaskModal.css';
  * Modal component for editing a task
  */
 export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
-  const [formData, setFormData] = useState(() => ({
+  const [formData, setFormData] = useState({
     title: task.title,
     description: task.description ?? '',
     status: task.status ?? DEFAULT_STATUS,
-  }));
+  });
   const [showErrors, setShowErrors] = useState(false);
   const editFormRef = useRef(null);
 
