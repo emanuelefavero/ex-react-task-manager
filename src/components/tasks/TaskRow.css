@@ -1,10 +1,17 @@
 .task-row {
-  & + .task-row {
-    border-top: 1px solid var(--border);
-  }
+  background-color: color-mix(
+    in srgb,
+    var(--background-secondary) 40%,
+    var(--background)
+  );
 
+  &:has(.checkbox[data-checked]),
   &:hover {
     background-color: var(--background-muted);
+  }
+
+  & + .task-row {
+    border-top: 1px solid var(--border);
   }
 
   > td {
