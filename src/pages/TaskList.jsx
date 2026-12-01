@@ -77,7 +77,7 @@ export const TaskList = () => {
     }));
   };
 
-  // Toggle selection of a task by its ID
+  // Toggle selection of a task by its ID (memoized, since it's passed to TaskRow, which uses React.memo)
   const toggleSelection = useCallback(
     taskId =>
       setSelectedTaskIds(
