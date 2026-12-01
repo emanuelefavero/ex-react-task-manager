@@ -1,8 +1,8 @@
-import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
+import { Portal } from '@/components/utils/Portal';
 
-// NOTE: base-ui (which is used in Dialog) already uses createPortal, so we could technically remove it here
+// NOTE: base-ui (which is used in Dialog) already uses createPortal, so we could technically remove `Portal` here
 
 export const Modal = ({
   title,
@@ -13,8 +13,8 @@ export const Modal = ({
   confirmText = 'Confirm',
   confirmDisabled = false,
   confirmVariant = Button.variant.danger,
-}) =>
-  createPortal(
+}) => (
+  <Portal>
     <Dialog open={show} onOpenChange={open => !open && onClose()}>
       <Dialog.Content>
         <Dialog.Title>{title}</Dialog.Title>
@@ -34,6 +34,6 @@ export const Modal = ({
           </Button>
         </Dialog.Actions>
       </Dialog.Content>
-    </Dialog>,
-    document.body,
-  );
+    </Dialog>
+  </Portal>
+);
