@@ -116,14 +116,12 @@ export const useTasks = () => {
       const id = taskIds[index];
 
       // TIP: We only check for fulfilled as we already throw on response.ok, which catches 4xx and 5xx API errors
-      if (result.status === 'fulfilled') deletedIds.push(id);
-      else failedIds.push(id);
+      result.status === 'fulfilled' ? deletedIds.push(id) : failedIds.push(id);
     });
 
     // Remove successfully deleted tasks from the state
-    if (deletedIds.length > 0) {
+    deletedIds.length > 0 &&
       dispatch({ type: ACTIONS.REMOVE_MULTIPLE_TASKS, payload: deletedIds });
-    }
 
     // If there are failed deletions, throw an error and pass the failedIds along with it so the caller knows which tasks were not deleted
     if (failedIds.length > 0)

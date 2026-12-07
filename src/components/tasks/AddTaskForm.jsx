@@ -26,7 +26,7 @@ export const AddTaskForm = ({ heading }) => {
 
   // Validate the title field and get error message if any (memoized)
   const titleResult = useMemo(() => validate(taskTitleSchema, title), [title]);
-  const titleValidationError = titleResult.success ? '' : titleResult.error;
+  const titleValidationError = titleResult.error ?? '';
 
   // Handle form submission for adding a new task
   const handleSubmit = async e => {

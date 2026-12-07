@@ -28,7 +28,7 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
     () => validate(taskTitleSchema, formData.title),
     [formData.title],
   );
-  const titleValidationError = titleResult.success ? '' : titleResult.error;
+  const titleValidationError = titleResult.error ?? '';
 
   const handleChange = e => {
     const { name, value } = e.currentTarget;

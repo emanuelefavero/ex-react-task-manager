@@ -29,20 +29,20 @@ export const BackButton = ({
 
   const isHome = pathname === PATHS.HOME;
 
-  if (isHome) return null;
-
   return (
-    <Button
-      onClick={() => navigate(-1)}
-      aria-label={showLabel ? undefined : buttonLabel}
-      variant={variant}
-      className={cx(className)}
-      title={buttonLabel}
-      {...props}
-    >
-      <Undo2 />
-      {showLabel && buttonLabel}
-    </Button>
+    !isHome && (
+      <Button
+        onClick={() => navigate(-1)}
+        aria-label={showLabel ? undefined : buttonLabel}
+        variant={variant}
+        className={cx(className)}
+        title={buttonLabel}
+        {...props}
+      >
+        <Undo2 />
+        {showLabel && buttonLabel}
+      </Button>
+    )
   );
 };
 
