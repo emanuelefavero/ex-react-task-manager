@@ -2,18 +2,14 @@ import { Link, NavLink } from 'react-router';
 import { cx } from '@/lib/utils';
 import { PATHS } from '@/router/paths';
 import './Navbar.css';
-import { BackButton } from '../shared/BackButton';
 
 export const Navbar = ({ logo, navLinks = [] }) => {
   return (
     <nav className='navbar container'>
       {/* Logo */}
-      <div className='navbar-brand'>
-        <Link to={PATHS.HOME} className='logo'>
-          {logo}
-        </Link>
-        <BackButton className='back-button' />
-      </div>
+      <Link to={PATHS.HOME} className='logo'>
+        {logo}
+      </Link>
 
       {/* Nav Links */}
       {navLinks.length > 0 && (

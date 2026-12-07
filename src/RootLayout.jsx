@@ -1,13 +1,17 @@
-import { Outlet } from 'react-router';
+import { ArrowLeft } from 'lucide-react';
+import { Link, Outlet, useLocation } from 'react-router';
 import './RootLayout.css';
 import { Toaster } from '@/components/ui/Sonner';
 import { Navbar } from './components/layout/Navbar';
 import { APP_AUTHOR, APP_AUTHOR_LINK, APP_NAME } from './config/app';
-import { NAV_LINKS } from './router/paths';
+import { NAV_LINKS, PATHS } from './router/paths';
 
 const COPYRIGHT_YEAR = new Date().getFullYear();
 
 export const RootLayout = () => {
+  const { pathname } = useLocation();
+  const isHome = pathname === PATHS.HOME;
+
   return (
     <div className='app-layout'>
       <header>
@@ -16,6 +20,12 @@ export const RootLayout = () => {
 
       {/* Main Content */}
       <main className='container'>
+        {!isHome && (
+          <Link to='..' className='link back-link'>
+            <ArrowLeft size={16} aria-hidden='true' />
+            Back
+          </Link>
+        )}
         <Outlet />
       </main>
 
