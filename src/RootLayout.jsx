@@ -1,8 +1,8 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router';
 import './RootLayout.css';
-import { Toaster } from '@/components/ui/Sonner';
 import { Navbar } from './components/layout/Navbar';
+import { Toaster } from './components/ui/Sonner';
 import { APP_AUTHOR, APP_AUTHOR_LINK, APP_NAME } from './config/app';
 import { NAV_LINKS, PATHS } from './router/paths';
 

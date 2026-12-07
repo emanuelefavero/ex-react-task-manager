@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, ViewTransition } from 'react';
 import { Link } from 'react-router';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { formatDate } from '@/lib/date';
@@ -23,9 +23,15 @@ export const TaskRow = memo(
 
         {/* title */}
         <td>
-          <Link className='link' to={getTaskDetailPath(id)}>
-            {title}
-          </Link>
+          <ViewTransition
+            name={`task-title-${id}`}
+            default='none'
+            share='task-title'
+          >
+            <Link className='link' to={getTaskDetailPath(id)}>
+              {title}
+            </Link>
+          </ViewTransition>
         </td>
 
         {/* status */}

@@ -1,4 +1,6 @@
 .task-detail {
+  animation: fade-in 330ms ease-out;
+
   .card-header {
     display: flex;
     flex-wrap: wrap;

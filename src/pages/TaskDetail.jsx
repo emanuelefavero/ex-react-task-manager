@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, ViewTransition } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
 import { Modal } from '@/components/shared/Modal';
@@ -84,7 +84,15 @@ export const TaskDetail = () => {
         <Card as='article' className='task-detail'>
           <Card.Header>
             {/* Title */}
-            <h1>{task.title}</h1>
+            <h1>
+              <ViewTransition
+                name={`task-title-${task.id}`}
+                default='none'
+                share='task-title'
+              >
+                <span>{task.title}</span>
+              </ViewTransition>
+            </h1>
 
             {/* Status */}
             <TaskStatusBadge status={task.status} />

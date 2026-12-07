@@ -1,4 +1,6 @@
 .add-task-form {
+  animation: fade-in 300ms ease-out;
+
   .card-header h1 {
     font-size: clamp(1.25rem, 4vw, 1.5rem);
     font-weight: 650;
