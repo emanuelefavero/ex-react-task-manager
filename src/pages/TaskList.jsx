@@ -1,5 +1,5 @@
 import { Trash } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, ViewTransition } from 'react';
 import { toast } from 'sonner';
 import { PendingButtonContent } from '@/components/shared/PendingButtonContent';
 import { TaskTable } from '@/components/tasks/TaskTable';
@@ -130,16 +130,18 @@ export const TaskList = () => {
         if (visibleTasks.length === 0) return <p>No tasks match your search</p>;
 
         return (
-          <Card className='task-panel'>
-            <TaskTable
-              tasks={visibleTasks}
-              sortBy={sortBy}
-              sortOrder={sortOrder}
-              onSort={handleSort}
-              selectedTaskIds={selectedTaskIds}
-              onToggle={toggleSelection}
-            />
-          </Card>
+          <ViewTransition name='task-page-card' default='none' share='auto'>
+            <Card className='task-panel'>
+              <TaskTable
+                tasks={visibleTasks}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
+                selectedTaskIds={selectedTaskIds}
+                onToggle={toggleSelection}
+              />
+            </Card>
+          </ViewTransition>
         );
 
       default:

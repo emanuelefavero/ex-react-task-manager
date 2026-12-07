@@ -319,6 +319,7 @@ body {
 
 ::view-transition-group(*) {
   animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

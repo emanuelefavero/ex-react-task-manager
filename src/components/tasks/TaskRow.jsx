@@ -36,7 +36,13 @@ export const TaskRow = memo(
 
         {/* status */}
         <td>
-          <TaskStatusBadge status={status} />
+          <ViewTransition
+            name={`task-status-${id}`}
+            default='none'
+            share='auto'
+          >
+            <TaskStatusBadge status={status} />
+          </ViewTransition>
         </td>
 
         {/* createdAt */}

@@ -81,26 +81,33 @@ export const TaskDetail = () => {
       };
 
       return (
-        <Card as='article' className='task-detail'>
-          <Card.Header>
-            {/* Title */}
-            <h1>
+        <ViewTransition name='task-page-card' default='none' share='auto'>
+          <Card as='article' className='task-detail'>
+            <Card.Header>
+              {/* Title */}
+              <h1>
+                <ViewTransition
+                  name={`task-title-${task.id}`}
+                  default='none'
+                  share='task-title'
+                >
+                  <span>{task.title}</span>
+                </ViewTransition>
+              </h1>
+
+              {/* Status */}
               <ViewTransition
-                name={`task-title-${task.id}`}
+                name={`task-status-${task.id}`}
                 default='none'
-                share='task-title'
+                share='auto'
               >
-                <span>{task.title}</span>
+                <TaskStatusBadge status={task.status} />
               </ViewTransition>
-            </h1>
+            </Card.Header>
 
-            {/* Status */}
-            <TaskStatusBadge status={task.status} />
-          </Card.Header>
-
-          <Card.Content>
-            {/* Description */}
-            {task.description && <p>{task.description}</p>}
+            <Card.Content>
+              {/* Description */}
+              {task.description && <p>{task.description}</p>}
 
             {/* Created At */}
             <p className='task-date'>
@@ -110,51 +117,52 @@ export const TaskDetail = () => {
               </time>
             </p>
 
-            {/* Task Actions */}
-            <div className='task-actions'>
-              {/* Edit Task Button and EditTaskModal */}
-              <Button
-                variant={Button.variant.primary}
-                onClick={() => setShowEditModal(true)}
-                disabled={isSaving}
-              >
-                Edit Task
-              </Button>
+              {/* Task Actions */}
+              <div className='task-actions'>
+                {/* Edit Task Button and EditTaskModal */}
+                <Button
+                  variant={Button.variant.primary}
+                  onClick={() => setShowEditModal(true)}
+                  disabled={isSaving}
+                >
+                  Edit Task
+                </Button>
 
-              {showEditModal && (
-                <EditTaskModal
-                  show={showEditModal}
-                  onClose={() => setShowEditModal(false)}
-                  task={task}
-                  onSave={handleUpdateTask}
-                  isSaving={isSaving}
+                {showEditModal && (
+                  <EditTaskModal
+                    show={showEditModal}
+                    onClose={() => setShowEditModal(false)}
+                    task={task}
+                    onSave={handleUpdateTask}
+                    isSaving={isSaving}
+                  />
+                )}
+
+                {/* Delete Task Button and Modal */}
+                <Button
+                  variant={Button.variant.danger}
+                  onClick={() => setShowModal(true)}
+                >
+                  Delete Task
+                </Button>
+
+                <Modal
+                  title={`Delete "${task.title}"?`}
+                  content={<p>Are you sure you want to delete the task?</p>}
+                  show={showModal}
+                  onClose={() => setShowModal(false)}
+                  onConfirm={handleRemoveTask}
+                  confirmText={
+                    <PendingButtonContent pending={isDeleting}>
+                      Delete task
+                    </PendingButtonContent>
+                  }
+                  confirmDisabled={isDeleting}
                 />
-              )}
-
-              {/* Delete Task Button and Modal */}
-              <Button
-                variant={Button.variant.danger}
-                onClick={() => setShowModal(true)}
-              >
-                Delete Task
-              </Button>
-
-              <Modal
-                title={`Delete "${task.title}"?`}
-                content={<p>Are you sure you want to delete the task?</p>}
-                show={showModal}
-                onClose={() => setShowModal(false)}
-                onConfirm={handleRemoveTask}
-                confirmText={
-                  <PendingButtonContent pending={isDeleting}>
-                    Delete task
-                  </PendingButtonContent>
-                }
-                confirmDisabled={isDeleting}
-              />
-            </div>
-          </Card.Content>
-        </Card>
+              </div>
+            </Card.Content>
+          </Card>
+        </ViewTransition>
       );
 
     default:

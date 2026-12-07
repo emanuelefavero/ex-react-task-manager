@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, ViewTransition } from 'react';
 import { toast } from 'sonner';
 import { PendingButtonContent } from '@/components/shared/PendingButtonContent';
 import { Button } from '@/components/ui/Button';
@@ -72,68 +72,76 @@ export const AddTask = () => {
   };
 
   return (
-    <Card
-      as='form'
-      onSubmit={handleSubmit}
-      className='add-task-form'
-      aria-labelledby='add-task-heading'
-    >
-      <Card.Header>
-        <h1 id='add-task-heading'>{PAGE_TITLE}</h1>
-      </Card.Header>
+    <ViewTransition name='task-page-card' default='none' share='auto'>
+      <Card
+        as='form'
+        onSubmit={handleSubmit}
+        className='add-task-form'
+        aria-labelledby='add-task-heading'
+      >
+        <Card.Header>
+          <h1 id='add-task-heading'>{PAGE_TITLE}</h1>
+        </Card.Header>
 
-      <Card.Content>
-        {/* Title */}
-        <div>
-          <Label htmlFor='title'>Title</Label>
-          <Input
-            placeholder='Title'
-            id='title'
-            value={title}
-            onChange={e => setTitle(e.target.value)}
-            onBlur={() => setShowErrors(true)}
-            aria-invalid={showErrors && !!titleValidationError}
-            aria-describedby='title-error'
-          />
+        <Card.Content>
+          {/* Title */}
+          <div>
+            <Label htmlFor='title'>Title</Label>
+            <Input
+              placeholder='Title'
+              id='title'
+              value={title}
+              onChange={e => setTitle(e.target.value)}
+              onBlur={() => setShowErrors(true)}
+              aria-invalid={showErrors && !!titleValidationError}
+              aria-describedby='title-error'
+            />
 
-          {/* Title Error Message */}
-          <FieldMessage id='title-error' variant={FieldMessage.variant.danger}>
-            {showErrors && titleValidationError}
-          </FieldMessage>
-        </div>
+            {/* Title Error Message */}
+            <FieldMessage
+              id='title-error'
+              variant={FieldMessage.variant.danger}
+            >
+              {showErrors && titleValidationError}
+            </FieldMessage>
+          </div>
 
-        {/* Description */}
-        <div>
-          <Label htmlFor='description'>Description</Label>
-          <Textarea
-            ref={descriptionRef}
-            placeholder='Description'
-            id='description'
-            rows={4}
-          />
-        </div>
+          {/* Description */}
+          <div>
+            <Label htmlFor='description'>Description</Label>
+            <Textarea
+              ref={descriptionRef}
+              placeholder='Description'
+              id='description'
+              rows={4}
+            />
+          </div>
 
-        {/* Status */}
-        <div>
-          <Label htmlFor='status'>Status</Label>
-          <Select ref={statusRef} id='status' defaultValue={DEFAULT_STATUS}>
-            {STATUS_OPTIONS.map(status => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </Select>
-        </div>
+          {/* Status */}
+          <div>
+            <Label htmlFor='status'>Status</Label>
+            <Select ref={statusRef} id='status' defaultValue={DEFAULT_STATUS}>
+              {STATUS_OPTIONS.map(status => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </Select>
+          </div>
 
-        {/* Form Actions */}
-        <div className='form-actions'>
-          <Button type='submit' disabled={isSubmitting || !titleResult.success}>
-            <PendingButtonContent pending={isSubmitting}>
-              Add Task
-            </PendingButtonContent>
-          </Button>
-        </div>
-      </Card.Content>
-    </Card>
+          {/* Form Actions */}
+          <div className='form-actions'>
+            <Button
+              type='submit'
+              disabled={isSubmitting || !titleResult.success}
+            >
+              <PendingButtonContent pending={isSubmitting}>
+                Add Task
+              </PendingButtonContent>
+            </Button>
+          </div>
+        </Card.Content>
+      </Card>
+    </ViewTransition>
   );
 };
