@@ -9,6 +9,8 @@
   }
 
   > main {
+    --max-width: 42rem;
+
     flex: 1;
     padding-block: 2rem;
 

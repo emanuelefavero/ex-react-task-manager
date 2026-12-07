@@ -1,6 +1,4 @@
 .add-task-form {
-  max-width: 65ch;
-
   .card-header h1 {
     font-size: clamp(1.25rem, 4vw, 1.5rem);
     font-weight: 650;

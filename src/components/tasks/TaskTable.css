@@ -5,7 +5,7 @@
 
   :is(th, td) {
     padding-block: 0.75rem;
-    padding-inline: clamp(0.5rem, 2vw, 0.75rem);
+    padding-inline: clamp(0.4rem, 2vw, 0.75rem);
     text-align: start;
 
     &:not(:nth-child(2)) {

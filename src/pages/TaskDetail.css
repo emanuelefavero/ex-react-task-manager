@@ -1,6 +1,4 @@
 .task-detail {
-  max-inline-size: 65ch;
-
   .card-header {
     display: flex;
     flex-wrap: wrap;

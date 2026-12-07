@@ -1,5 +1,4 @@
 .task-action-bar {
-  max-inline-size: 65ch;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -10,7 +9,6 @@
 }
 
 .task-panel {
-  max-inline-size: 65ch;
   min-block-size: 14rem;
   overflow-x: auto;
 }
