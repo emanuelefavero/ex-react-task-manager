@@ -33,10 +33,7 @@ export const AddTaskForm = ({ heading }) => {
     e.preventDefault();
     if (isSubmitting) return;
 
-    if (!titleResult.success) {
-      setShowErrors(true);
-      return;
-    }
+    if (!titleResult.success) return setShowErrors(true);
 
     const task = {
       title: titleResult.data, // Use the validated and trimmed title

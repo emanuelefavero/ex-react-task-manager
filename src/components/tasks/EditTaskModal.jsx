@@ -42,10 +42,7 @@ export const EditTaskModal = ({ show, onClose, task, onSave, isSaving }) => {
     e.preventDefault();
     if (isSaving) return;
 
-    if (!titleResult.success) {
-      setShowErrors(true);
-      return;
-    }
+    if (!titleResult.success) return setShowErrors(true);
 
     // Call onSave with the updated task data (title comes from validated result to keep it trimmed)
     onSave({ id: task.id, ...formData, title: titleResult.data });

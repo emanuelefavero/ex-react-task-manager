@@ -25,13 +25,11 @@ export const Rating = ({
         {Array.from({ length: MAX_RATING }, (_, index) => {
           const position = index + 1;
 
-          if (roundedRating >= position) {
+          if (roundedRating >= position)
             return <Star key={position} className='star filled' />;
-          }
 
-          if (roundedRating >= position - 0.5) {
+          if (roundedRating >= position - 0.5)
             return <StarHalf key={position} className='star filled' />;
-          }
 
           return <Star key={position} className='star empty' />;
         })}
