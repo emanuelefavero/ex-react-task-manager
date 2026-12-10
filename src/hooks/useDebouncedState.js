@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * Manages a state value with a debounce delay (the setter is debounced)
+ * Manages a state value with a debounce delay (the setter is debounced). Useful when you only need the debounced value (for controlled inputs use the `useDebouncedState.alt` hook to get both immediate and debounced values).
  */
 export const useDebouncedState = (initialState, delay = 300) => {
   const [state, setState] = useState(initialState);

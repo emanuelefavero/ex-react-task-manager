@@ -31,7 +31,7 @@ export const TaskList = () => {
     sortBy: DEFAULT_SORT_BY,
     sortOrder: DEFAULT_SORT_ORDER,
   }); // Save sort settings to localStorage + state
-  const [searchQuery, debouncedSetSearchQuery] = useDebouncedState('');
+  const [debouncedSearchQuery, debouncedSetSearchQuery] = useDebouncedState('');
   const [selectedTaskIds, setSelectedTaskIds] = useState([]);
   const [isDeleting, setIsDeleting] = useState(false);
   const hasSelectedTasks = selectedTaskIds.length > 0;
@@ -41,7 +41,7 @@ export const TaskList = () => {
     if (!tasks.data) return [];
 
     // Filter
-    const query = searchQuery.trim().toLowerCase();
+    const query = debouncedSearchQuery.trim().toLowerCase();
     const filteredTasks = tasks.data.filter(task =>
       task.title.toLowerCase().includes(query),
     );
@@ -67,7 +67,7 @@ export const TaskList = () => {
 
       return diff * sortOrder; // sortOrder = -1 will reverse the order
     });
-  }, [tasks.data, sortBy, sortOrder, searchQuery]);
+  }, [tasks.data, sortBy, sortOrder, debouncedSearchQuery]);
 
   const handleSort = column => {
     setSort(prev => ({
@@ -162,7 +162,7 @@ export const TaskList = () => {
           <Input
             placeholder='Search tasks'
             id='search'
-            // TIP: Removed `value` prop to prevent input lag due to debouncing
+            // TIP: Keep the input uncontrolled so typing stays immediate while filtering is debounced
             onChange={e => debouncedSetSearchQuery(e.target.value)}
           />
 
