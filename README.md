@@ -1,6 +1,6 @@
 # Task Manager Avanzato
 
-<img src="public/favicon.svg" alt="React Context API icon" width="48" />
+<img src="public/favicon.svg" alt="Vite logo" width="48" />
 
 Esercizio finale di React avanzato, dal mio corso web dev (specializzazione Frontend).
 
